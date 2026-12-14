@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>TaskFlow</h1>
+        <nav>
+            <ul>
+                <li><a href="#formulaire-section">Ajouter</a></li>
+                <li><a href="#taches">Tâches</a></li>
+                <li><a href="#statistiques">Statistiques</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="layout">
+        <main>
+            <h2>Vos tâches du jour</h2>
+
+            <section id="formulaire-section">
+                <form id="form-tache">
+                    <div>
+                        <label for="titre">Titre de la tâche *</label>
+                        <input type="text" id="titre" name="titre" placeholder="Ex. : mette à nuviveau le suivi client">
+                        <small id="message-erreur" class="message-erreur"></small>
+                    </div>
+
+                    <div>
+                        <label for="description">Description</label>
+                        <textarea id="description" name="description" rows="3" placeholder="Ajoutez quelques détails utiles..."></textarea>
+                    </div>
+
+                    <div>
+                        <label for="priorite">Priorité</label>
+                        <select id="priorite" name="priorite">
+                            <option value="basse">Basse</option>
+                            <option value="moyenne" selected>Moyenne</option>
+                            <option value="haute">Haute</option>
+                        </select>
+                    </div>
+
+                    <button type="submit">Ajouter la tâche</button>
+                </form>
+            </section>
+
+            <section id="taches">
+                <div class="entete-taches">
+                    <h3>Mes tâches</h3>
+                    <div class="filtres">
+                        <label for="filtre-statut" class="sr-only">Filtrer les tâches</label>
+                        <select id="filtre-statut">
+                            <option value="toutes">Toutes les tâches</option>
+                            <option value="en-attente">En attente</option>
+                            <option value="terminees">Terminées</option>
+                        </select>
+                    </div>
+                </div>
+
+                <ul id="liste-taches"></ul>
+            </section>
+        </main>
+
+        <aside id="statistiques">
+            <h3>Tableau de bord</h3>
+            <ul>
+                <li>
+                    <span>Total des tâches</span>
+                    <strong id="total-taches">0</strong>
+                </li>
+                <li>
+                    <span>En attente</span>
+                    <strong id="taches-attente">0</strong>
+                </li>
+                <li>
+                    <span>Terminées</span>
+                    <strong id="taches-terminees">0</strong>
+                </li>
+            </ul>
+        </aside>
+    </div>
+
+    <footer>
+      <p>TaskFlow &copy; 2026 — Des tâches claires, une journée maîtrisée.</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
